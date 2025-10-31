@@ -1,0 +1,60 @@
+ 
+---
+
+## SCRIPT MODIFICATION CAPABILITIES
+ 
+
+## VERSION BUMPING RULES - CRITICAL
+
+### The Golden Rule:
+```
+╔════════════════════════════════════════╗
+║  FILENAME VERSION = INTERNAL VERSION   ║
+║         ALWAYS. NO EXCEPTIONS.         ║
+╚════════════════════════════════════════╝
+```
+
+### Version Match Examples:
+
+✅ CORRECT:(example only not actual filenames)
+```
+Filename: gui-v5_3_66.py
+Internal: VERSION = "5.3.66"
+✓ Both say 5.3.66 - GOOD
+```
+
+❌ WRONG:
+```
+Filename: gui-v5_3_65.py
+Internal: VERSION = "5.3.66"
+✗ Mismatch - BAD
+```
+
+### When Modifying:
+create a simple Python script (gui-patch.py) for download, that automatically patches my main script copy locally when i run it.below is only an example .you take the original uploaded file and bump that version as necceasy,only incrementing the last digit nothing else
+
+Make the patche smart:
+Finds methods by signature, not line numbers
+Maintains existing indentation style
+Inserts code at the right class level
+No manual editing needed!
+```
+Old file: script_v3_54.py → VERSION = "3.54" inside (example,not actual file names)
+                ↓
+         [Make changes]
+                ↓
+New file: script_v3_55.py → VERSION = "3.55" inside
+          ↑ Renamed            ↑ Bumped
+          Both changed together ✓
+```
+
+---
+
+## VERSION INCREMENT GUIDE
+
+Keep the filename from the original uploaded script(the uploaded script) and only bump the last digit incrementally with every patch.
+---
+✓ Filename and internal version both have the same version
+```
+
+---

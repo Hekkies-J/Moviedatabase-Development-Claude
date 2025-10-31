@@ -1,0 +1,2469 @@
+====================================================================================================
+COMPLETE DATABASE ANALYSIS REPORT
+Generated: 2025-10-31 10:55:23
+Database: A:\database\movies_series.db
+====================================================================================================
+
+TABLES: 55 | VIEWS: 0
+
+====================================================================================================
+TABLE: actors
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE actors (
+                actor_id TEXT PRIMARY KEY,
+                name TEXT NOT NULL
+            , wikidata_id TEXT, bio_enriched INTEGER DEFAULT 0, name_lower TEXT)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    actor_id                       TEXT            0                             1
+1    name                           TEXT            1                             0
+2    wikidata_id                    TEXT            0                             0
+3    bio_enriched                   INTEGER         0        0                    0
+4    name_lower                     TEXT            0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_actors_name_lower (NON-UNIQUE)
+    Columns: name_lower
+  idx_actors_bio_enriched (NON-UNIQUE)
+    Columns: bio_enriched
+  idx_actors_wikidata_id (NON-UNIQUE)
+    Columns: wikidata_id
+  idx_actors_name (NON-UNIQUE)
+    Columns: name
+  sqlite_autoindex_actors_1 (UNIQUE)
+    Columns: actor_id
+
+TOTAL ROWS: 14,740,709
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  actor_id | name | wikidata_id | bio_enriched | name_lower
+  --------------------------------------------------------------------------------------------------
+  nm0000001 | Fred Astaire | NULL | 0 | fred astaire
+  nm0000002 | Lauren Bacall | NULL | 1 | lauren bacall
+  nm0000003 | Brigitte Bardot | NULL | 0 | brigitte bardot
+
+====================================================================================================
+TABLE: actors_fts
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE VIRTUAL TABLE actors_fts USING fts5(
+            actor_id UNINDEXED,
+            name,
+            tokenize='porter'
+        )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    actor_id                                       0                             0
+1    name                                           0                             0
+
+TOTAL ROWS: 14,740,709
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  actor_id | name
+  --------------------------------------------------------------------------------------------------
+  nm0000001 | Fred Astaire
+  nm0000002 | Lauren Bacall
+  nm0000003 | Brigitte Bardot
+
+====================================================================================================
+TABLE: actors_fts_config
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'actors_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    k                                              1                             1
+1    v                                              0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  sqlite_autoindex_actors_fts_config_1 (UNIQUE)
+    Columns: k
+
+TOTAL ROWS: 1
+
+SAMPLE DATA (First 1 rows):
+----------------------------------------------------------------------------------------------------
+  k | v
+  --------------------------------------------------------------------------------------------------
+  version | 4
+
+====================================================================================================
+TABLE: actors_fts_content
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'actors_fts_content'(id INTEGER PRIMARY KEY, c0, c1)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    id                             INTEGER         0                             1
+1    c0                                             0                             0
+2    c1                                             0                             0
+
+TOTAL ROWS: 14,740,709
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  id | c0 | c1
+  --------------------------------------------------------------------------------------------------
+  1 | nm0000001 | Fred Astaire
+  2 | nm0000002 | Lauren Bacall
+  3 | nm0000003 | Brigitte Bardot
+
+====================================================================================================
+TABLE: actors_fts_data
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'actors_fts_data'(id INTEGER PRIMARY KEY, block BLOB)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    id                             INTEGER         0                             1
+1    block                          BLOB            0                             0
+
+TOTAL ROWS: 54,258
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  id | block
+  --------------------------------------------------------------------------------------------------
+  1 | b'\x87\x83\xd9e\x00\x8e\xee\xb8y'
+  10 | b'\x00\x00\x00\x00\x07\t\x93\xc3|\x00\x02\x04\x...
+  137438953473 | b'\x00\x00\x0fC\x0200\x8e\xdfv\x06\x01\x01\x06\...
+
+====================================================================================================
+TABLE: actors_fts_docsize
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'actors_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    id                             INTEGER         0                             1
+1    sz                             BLOB            0                             0
+
+TOTAL ROWS: 14,740,709
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  id | sz
+  --------------------------------------------------------------------------------------------------
+  1 | b'\x00\x02'
+  2 | b'\x00\x02'
+  3 | b'\x00\x02'
+
+====================================================================================================
+TABLE: actors_fts_idx
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'actors_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    segid                                          1                             1
+1    term                                           1                             2
+2    pgno                                           0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  sqlite_autoindex_actors_fts_idx_1 (UNIQUE)
+    Columns: segid, term
+
+TOTAL ROWS: 38,347
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  segid | term | pgno
+  --------------------------------------------------------------------------------------------------
+  1 | b'' | 2
+  1 | b'0112' | 4
+  1 | b'01mo' | 6
+
+====================================================================================================
+TABLE: api_usage_tracking
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE api_usage_tracking (
+            usage_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            api_name TEXT NOT NULL,
+            request_date DATE NOT NULL,
+            requests_count INTEGER DEFAULT 0,
+            last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE(api_name, request_date)
+        )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    usage_id                       INTEGER         0                             1
+1    api_name                       TEXT            1                             0
+2    request_date                   DATE            1                             0
+3    requests_count                 INTEGER         0        0                    0
+4    last_updated                   TIMESTAMP       0        CURRENT_TIMESTAMP    0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  sqlite_autoindex_api_usage_tracking_1 (UNIQUE)
+    Columns: api_name, request_date
+
+TOTAL ROWS: 2
+
+SAMPLE DATA (First 2 rows):
+----------------------------------------------------------------------------------------------------
+  usage_id | api_name | request_date | requests_count | last_updated
+  --------------------------------------------------------------------------------------------------
+  1 | TMDB | 2025-10-20 | 7226 | 2025-10-20 21:59:58
+  3614 | TMDB | 2025-10-21 | 42418 | 2025-10-21 10:54:38
+
+====================================================================================================
+TABLE: award_categories
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE award_categories (
+                    category_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    category_name TEXT NOT NULL UNIQUE,
+                    award_type TEXT NOT NULL,
+                    description TEXT
+                )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    category_id                    INTEGER         0                             1
+1    category_name                  TEXT            1                             0
+2    award_type                     TEXT            1                             0
+3    description                    TEXT            0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  sqlite_autoindex_award_categories_1 (UNIQUE)
+    Columns: category_name
+
+TOTAL ROWS: 10
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  category_id | category_name | award_type | description
+  --------------------------------------------------------------------------------------------------
+  1 | Best Picture | Oscar | Academy Award for Best Picture
+  2 | Best Actor | Oscar | Academy Award for Best Actor in a Leading Role
+  3 | Best Actress | Oscar | Academy Award for Best Actress in a Leading Role
+
+====================================================================================================
+TABLE: awards
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE awards (
+                    award_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    content_id TEXT,
+                    person_id TEXT,
+                    person_type TEXT CHECK (person_type IN ('actor', 'director', 'writer', 'producer') OR person_type IS NULL),
+                    award_name TEXT NOT NULL,
+                    award_ceremony TEXT,
+                    category TEXT NOT NULL,
+                    award_date DATE,
+                    award_year INTEGER,
+                    won BOOLEAN NOT NULL DEFAULT 0,
+                    notes TEXT,
+                    wikidata_award_id TEXT,
+                    wikidata_ceremony_id TEXT,
+                    last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (content_id) REFERENCES content(content_id) ON DELETE CASCADE
+                )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    award_id                       INTEGER         0                             1
+1    content_id                     TEXT            0                             0
+2    person_id                      TEXT            0                             0
+3    person_type                    TEXT            0                             0
+4    award_name                     TEXT            1                             0
+5    award_ceremony                 TEXT            0                             0
+6    category                       TEXT            1                             0
+7    award_date                     DATE            0                             0
+8    award_year                     INTEGER         0                             0
+9    won                            BOOLEAN         1        0                    0
+10   notes                          TEXT            0                             0
+11   wikidata_award_id              TEXT            0                             0
+12   wikidata_ceremony_id           TEXT            0                             0
+13   last_updated                   TIMESTAMP       0        CURRENT_TIMESTAMP    0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_awards_person_year (NON-UNIQUE)
+    Columns: person_id, award_year
+  idx_awards_content_year (NON-UNIQUE)
+    Columns: content_id, award_year
+  idx_awards_award_date (NON-UNIQUE)
+    Columns: award_date
+  idx_awards_won (NON-UNIQUE)
+    Columns: won
+  idx_awards_award_year (NON-UNIQUE)
+    Columns: award_year
+  idx_awards_category (NON-UNIQUE)
+    Columns: category
+  idx_awards_award_name (NON-UNIQUE)
+    Columns: award_name
+  idx_awards_person_id (NON-UNIQUE)
+    Columns: person_id
+  idx_awards_content_id (NON-UNIQUE)
+    Columns: content_id
+
+FOREIGN KEYS:
+----------------------------------------------------------------------------------------------------
+  content_id -> content(content_id)
+    ON UPDATE: NO ACTION, ON DELETE: CASCADE
+
+TOTAL ROWS: 0
+
+====================================================================================================
+TABLE: biography_fts
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE VIRTUAL TABLE biography_fts USING fts5(
+            person_id UNINDEXED,
+            person_type UNINDEXED,
+            biography_text,
+            tokenize='porter'
+        )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    person_id                                      0                             0
+1    person_type                                    0                             0
+2    biography_text                                 0                             0
+
+TOTAL ROWS: 2,794
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  person_id | person_type | biography_text
+  --------------------------------------------------------------------------------------------------
+  nm0000168 | actor | Samuel Leroy Jackson (born December 21, 1948) i...
+  nm0000115 | actor | Nicolas Cage (born Nicolas Kim Coppola; January...
+  nm0000134 | actor | Robert Anthony De Niro (born August 17, 1943) i...
+
+====================================================================================================
+TABLE: biography_fts_config
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'biography_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    k                                              1                             1
+1    v                                              0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  sqlite_autoindex_biography_fts_config_1 (UNIQUE)
+    Columns: k
+
+TOTAL ROWS: 1
+
+SAMPLE DATA (First 1 rows):
+----------------------------------------------------------------------------------------------------
+  k | v
+  --------------------------------------------------------------------------------------------------
+  version | 4
+
+====================================================================================================
+TABLE: biography_fts_content
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'biography_fts_content'(id INTEGER PRIMARY KEY, c0, c1, c2)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    id                             INTEGER         0                             1
+1    c0                                             0                             0
+2    c1                                             0                             0
+3    c2                                             0                             0
+
+TOTAL ROWS: 2,794
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  id | c0 | c1 | c2
+  --------------------------------------------------------------------------------------------------
+  1 | nm0000168 | actor | Samuel Leroy Jackson (born December 21, 1948) i...
+  2 | nm0000115 | actor | Nicolas Cage (born Nicolas Kim Coppola; January...
+  3 | nm0000134 | actor | Robert Anthony De Niro (born August 17, 1943) i...
+
+====================================================================================================
+TABLE: biography_fts_data
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'biography_fts_data'(id INTEGER PRIMARY KEY, block BLOB)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    id                             INTEGER         0                             1
+1    block                          BLOB            0                             0
+
+TOTAL ROWS: 454
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  id | block
+  --------------------------------------------------------------------------------------------------
+  1 | b'\x95j\x00\x00\x99\xe3('
+  10 | b'\x00\x00\x00\x00\x02\x03\x86S\x00\x02\x06\x01...
+  137438953473 | b'\x00\x00\x0fr\x0200\x95O\x06\x01\x02(\x01\x01...
+
+====================================================================================================
+TABLE: biography_fts_docsize
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'biography_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    id                             INTEGER         0                             1
+1    sz                             BLOB            0                             0
+
+TOTAL ROWS: 2,794
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  id | sz
+  --------------------------------------------------------------------------------------------------
+  1 | b'\x00\x00\x82L'
+  2 | b'\x00\x00\x82>'
+  3 | b'\x00\x00\x82R'
+
+====================================================================================================
+TABLE: biography_fts_idx
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'biography_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    segid                                          1                             1
+1    term                                           1                             2
+2    pgno                                           0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  sqlite_autoindex_biography_fts_idx_1 (UNIQUE)
+    Columns: segid, term
+
+TOTAL ROWS: 423
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  segid | term | pgno
+  --------------------------------------------------------------------------------------------------
+  1 | b'' | 2
+  1 | b'01977' | 4
+  1 | b'02005' | 6
+
+====================================================================================================
+TABLE: content
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE content (
+                content_id TEXT PRIMARY KEY,
+                title TEXT NOT NULL,
+                type TEXT NOT NULL,
+                year INTEGER,
+                runtime INTEGER,
+                rating REAL,
+                votes INTEGER,
+                synopsis TEXT,
+                language TEXT DEFAULT 'Unknown',
+                country TEXT DEFAULT 'Unknown',
+                tmdb_id INTEGER,
+                tmdb_enriched INTEGER DEFAULT 0,
+                omdb_enriched INTEGER DEFAULT 0,
+                created_date TEXT DEFAULT CURRENT_TIMESTAMP,
+                updated_date TEXT DEFAULT CURRENT_TIMESTAMP
+            , end_year INTEGER, num_seasons INTEGER, synopsis_source TEXT, wikipedia_enriched INTEGER DEFAULT 0, tvmaze_enriched INTEGER DEFAULT 0, wikidata_id TEXT, wikidata_enriched INTEGER DEFAULT 0)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    content_id                     TEXT            0                             1
+1    title                          TEXT            1                             0
+2    type                           TEXT            1                             0
+3    year                           INTEGER         0                             0
+4    runtime                        INTEGER         0                             0
+5    rating                         REAL            0                             0
+6    votes                          INTEGER         0                             0
+7    synopsis                       TEXT            0                             0
+8    language                       TEXT            0        'Unknown'            0
+9    country                        TEXT            0        'Unknown'            0
+10   tmdb_id                        INTEGER         0                             0
+11   tmdb_enriched                  INTEGER         0        0                    0
+12   omdb_enriched                  INTEGER         0        0                    0
+13   created_date                   TEXT            0        CURRENT_TIMESTAMP    0
+14   updated_date                   TEXT            0        CURRENT_TIMESTAMP    0
+15   end_year                       INTEGER         0                             0
+16   num_seasons                    INTEGER         0                             0
+17   synopsis_source                TEXT            0                             0
+18   wikipedia_enriched             INTEGER         0        0                    0
+19   tvmaze_enriched                INTEGER         0        0                    0
+20   wikidata_id                    TEXT            0                             0
+21   wikidata_enriched              INTEGER         0        0                    0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_content_type_year_rating (NON-UNIQUE)
+    Columns: type, year, rating
+  idx_content_rating_votes_filtered (NON-UNIQUE)
+    Columns: rating, votes
+  idx_content_wikidata_enriched (NON-UNIQUE)
+    Columns: wikidata_enriched
+  idx_content_wikidata_id (NON-UNIQUE)
+    Columns: wikidata_id
+  idx_content_year_rating (NON-UNIQUE)
+    Columns: year, rating
+  idx_content_language_type (NON-UNIQUE)
+    Columns: language, type
+  idx_content_type_rating (NON-UNIQUE)
+    Columns: type, rating
+  idx_content_type_year (NON-UNIQUE)
+    Columns: type, year
+  idx_content_tmdb_id (NON-UNIQUE)
+    Columns: tmdb_id
+  idx_content_country (NON-UNIQUE)
+    Columns: country
+  idx_content_language (NON-UNIQUE)
+    Columns: language
+  idx_content_omdb_enriched (NON-UNIQUE)
+    Columns: omdb_enriched
+  idx_content_tvmaze_enriched (NON-UNIQUE)
+    Columns: tvmaze_enriched
+  idx_content_wikipedia_enriched (NON-UNIQUE)
+    Columns: wikipedia_enriched
+  idx_content_tmdb_enriched (NON-UNIQUE)
+    Columns: tmdb_enriched
+  idx_content_synopsis_source (NON-UNIQUE)
+    Columns: synopsis_source
+  idx_content_num_seasons (NON-UNIQUE)
+    Columns: num_seasons
+  idx_content_end_year (NON-UNIQUE)
+    Columns: end_year
+  idx_content_synopsis (NON-UNIQUE)
+    Columns: synopsis
+  idx_content_type (NON-UNIQUE)
+    Columns: type
+  idx_content_votes (NON-UNIQUE)
+    Columns: votes
+  idx_content_rating (NON-UNIQUE)
+    Columns: rating
+  idx_content_year (NON-UNIQUE)
+    Columns: year
+  idx_content_title (NON-UNIQUE)
+    Columns: title
+  sqlite_autoindex_content_1 (UNIQUE)
+    Columns: content_id
+
+TOTAL ROWS: 1,280,137
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  content_id | title | type | year | runtime | rating | votes | synopsis | language | country | tmdb_id | tmdb_enriched | omdb_enriched | created_date | updated_date | end_year | num_seasons | synopsis_source | wikipedia_enriched | tvmaze_enriched | wikidata_id | wikidata_enriched
+  --------------------------------------------------------------------------------------------------
+  tt30422168 | Armed Reaction 2021 | series | 2021 | NULL | NULL | NULL | Awaiting enrichment | Unknown | Unknown | NULL | 0 | 0 | 2025-10-01 07:27:00 | 2025-10-01 07:27:00 | 2021 | NULL | NULL | 0 | 0 | NULL | 0
+  tt30422190 | La victime | movie | 2005 | NULL | NULL | NULL | Awaiting enrichment | Unknown | Unknown | NULL | 0 | 0 | 2025-10-01 07:27:00 | 2025-10-01 07:27:00 | NULL | NULL | NULL | 0 | 0 | NULL | 0
+  tt30422220 | Racism from the Eyes of a Child | movie | NULL | NULL | NULL | NULL | Awaiting enrichment | Unknown | Unknown | NULL | 0 | 0 | 2025-10-01 07:27:00 | 2025-10-01 07:27:00 | NULL | NULL | NULL | 0 | 0 | NULL | 0
+
+====================================================================================================
+TABLE: content_actors
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE content_actors (
+                    content_id TEXT,
+                    actor_id TEXT,
+                    role TEXT,
+                    billing_order INTEGER,
+                    PRIMARY KEY (content_id, actor_id),
+                    FOREIGN KEY (content_id) REFERENCES content(content_id),
+                    FOREIGN KEY (actor_id) REFERENCES actors(actor_id)
+                )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    content_id                     TEXT            0                             1
+1    actor_id                       TEXT            0                             2
+2    role                           TEXT            0                             0
+3    billing_order                  INTEGER         0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_content_actors_actor (NON-UNIQUE)
+    Columns: actor_id
+  idx_content_actors_actor_billing (NON-UNIQUE)
+    Columns: actor_id, billing_order, content_id
+  idx_content_actors_billing (NON-UNIQUE)
+    Columns: content_id, billing_order
+  idx_content_actors_lookup (NON-UNIQUE)
+    Columns: actor_id, content_id
+  sqlite_autoindex_content_actors_1 (UNIQUE)
+    Columns: content_id, actor_id
+
+FOREIGN KEYS:
+----------------------------------------------------------------------------------------------------
+  actor_id -> actors(actor_id)
+    ON UPDATE: NO ACTION, ON DELETE: NO ACTION
+  content_id -> content(content_id)
+    ON UPDATE: NO ACTION, ON DELETE: NO ACTION
+
+TOTAL ROWS: 7,312,966
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  content_id | actor_id | role | billing_order
+  --------------------------------------------------------------------------------------------------
+  tt0000009 | nm0063086 | NULL | 1
+  tt0000009 | nm0183823 | NULL | 2
+  tt0000009 | nm1309758 | NULL | 3
+
+====================================================================================================
+TABLE: content_directors
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE content_directors (
+                content_id TEXT,
+                director_id TEXT,
+                PRIMARY KEY (content_id, director_id),
+                FOREIGN KEY (content_id) REFERENCES content(content_id),
+                FOREIGN KEY (director_id) REFERENCES directors(director_id)
+            )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    content_id                     TEXT            0                             1
+1    director_id                    TEXT            0                             2
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_content_directors_director (NON-UNIQUE)
+    Columns: director_id
+  idx_content_directors_content (NON-UNIQUE)
+    Columns: content_id
+  idx_content_directors_lookup (NON-UNIQUE)
+    Columns: director_id, content_id
+  sqlite_autoindex_content_directors_1 (UNIQUE)
+    Columns: content_id, director_id
+
+FOREIGN KEYS:
+----------------------------------------------------------------------------------------------------
+  director_id -> directors(director_id)
+    ON UPDATE: NO ACTION, ON DELETE: NO ACTION
+  content_id -> content(content_id)
+    ON UPDATE: NO ACTION, ON DELETE: NO ACTION
+
+TOTAL ROWS: 956,393
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  content_id | director_id
+  --------------------------------------------------------------------------------------------------
+  tt0000009 | nm0085156
+  tt0000147 | nm0714557
+  tt0000502 | nm0063413
+
+====================================================================================================
+TABLE: content_fts
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE VIRTUAL TABLE content_fts USING fts5(
+            content_id UNINDEXED,
+            title,
+            synopsis,
+            tokenize='porter'
+        )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    content_id                                     0                             0
+1    title                                          0                             0
+2    synopsis                                       0                             0
+
+TOTAL ROWS: 1,280,137
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  content_id | title | synopsis
+  --------------------------------------------------------------------------------------------------
+  tt30422168 | Armed Reaction 2021 | Awaiting enrichment
+  tt30422190 | La victime | Awaiting enrichment
+  tt30422220 | Racism from the Eyes of a Child | Awaiting enrichment
+
+====================================================================================================
+TABLE: content_fts_config
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'content_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    k                                              1                             1
+1    v                                              0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  sqlite_autoindex_content_fts_config_1 (UNIQUE)
+    Columns: k
+
+TOTAL ROWS: 1
+
+SAMPLE DATA (First 1 rows):
+----------------------------------------------------------------------------------------------------
+  k | v
+  --------------------------------------------------------------------------------------------------
+  version | 4
+
+====================================================================================================
+TABLE: content_fts_content
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'content_fts_content'(id INTEGER PRIMARY KEY, c0, c1, c2)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    id                             INTEGER         0                             1
+1    c0                                             0                             0
+2    c1                                             0                             0
+3    c2                                             0                             0
+
+TOTAL ROWS: 1,280,137
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  id | c0 | c1 | c2
+  --------------------------------------------------------------------------------------------------
+  1 | tt30422168 | Armed Reaction 2021 | Awaiting enrichment
+  2 | tt30422190 | La victime | Awaiting enrichment
+  3 | tt30422220 | Racism from the Eyes of a Child | Awaiting enrichment
+
+====================================================================================================
+TABLE: content_fts_data
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'content_fts_data'(id INTEGER PRIMARY KEY, block BLOB)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    id                             INTEGER         0                             1
+1    block                          BLOB            0                             0
+
+TOTAL ROWS: 49,627
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  id | block
+  --------------------------------------------------------------------------------------------------
+  1 | b'\xce\x91\t\x00\x81\xf5\xbcJ\x84\x8f\xf1 '
+  10 | b'\x00\x00\x00\x00\x08\x0c\xa4\xd9\x06\x00\x02\...
+  137438953473 | b'\x00\x00\x0f\xce\x0200p\x01\x9e\x7f\x01\x8fX\...
+
+====================================================================================================
+TABLE: content_fts_docsize
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'content_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    id                             INTEGER         0                             1
+1    sz                             BLOB            0                             0
+
+TOTAL ROWS: 1,280,137
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  id | sz
+  --------------------------------------------------------------------------------------------------
+  1 | b'\x00\x03\x02'
+  2 | b'\x00\x02\x02'
+  3 | b'\x00\x07\x02'
+
+====================================================================================================
+TABLE: content_fts_idx
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'content_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    segid                                          1                             1
+1    term                                           1                             2
+2    pgno                                           0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  sqlite_autoindex_content_fts_idx_1 (UNIQUE)
+    Columns: segid, term
+
+TOTAL ROWS: 25,577
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  segid | term | pgno
+  --------------------------------------------------------------------------------------------------
+  1 | b'' | 2
+  1 | b'00000' | 4
+  1 | b'0063' | 6
+
+====================================================================================================
+TABLE: content_genres
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE content_genres (
+                content_id TEXT,
+                genre_id INTEGER,
+                PRIMARY KEY (content_id, genre_id),
+                FOREIGN KEY (content_id) REFERENCES content(content_id),
+                FOREIGN KEY (genre_id) REFERENCES genres(genre_id)
+            )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    content_id                     TEXT            0                             1
+1    genre_id                       INTEGER         0                             2
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_content_genres_genre (NON-UNIQUE)
+    Columns: genre_id
+  idx_content_genres_content (NON-UNIQUE)
+    Columns: content_id
+  idx_content_genres_lookup (NON-UNIQUE)
+    Columns: genre_id, content_id
+  sqlite_autoindex_content_genres_1 (UNIQUE)
+    Columns: content_id, genre_id
+
+FOREIGN KEYS:
+----------------------------------------------------------------------------------------------------
+  genre_id -> genres(genre_id)
+    ON UPDATE: NO ACTION, ON DELETE: NO ACTION
+  content_id -> content(content_id)
+    ON UPDATE: NO ACTION, ON DELETE: NO ACTION
+
+TOTAL ROWS: 1,351,440
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  content_id | genre_id
+  --------------------------------------------------------------------------------------------------
+  tt0000009 | 1
+  tt0000147 | 2
+  tt0000147 | 3
+
+====================================================================================================
+TABLE: directors
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE directors (
+                director_id TEXT PRIMARY KEY,
+                name TEXT NOT NULL
+            , wikidata_id TEXT, bio_enriched INTEGER DEFAULT 0, name_lower TEXT)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    director_id                    TEXT            0                             1
+1    name                           TEXT            1                             0
+2    wikidata_id                    TEXT            0                             0
+3    bio_enriched                   INTEGER         0        0                    0
+4    name_lower                     TEXT            0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_directors_name_lower (NON-UNIQUE)
+    Columns: name_lower
+  idx_directors_bio_enriched (NON-UNIQUE)
+    Columns: bio_enriched
+  idx_directors_wikidata_id (NON-UNIQUE)
+    Columns: wikidata_id
+  idx_directors_name (NON-UNIQUE)
+    Columns: name
+  sqlite_autoindex_directors_1 (UNIQUE)
+    Columns: director_id
+
+TOTAL ROWS: 3,343,932
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  director_id | name | wikidata_id | bio_enriched | name_lower
+  --------------------------------------------------------------------------------------------------
+  nm0085156 | Alexander Black | NULL | 0 | alexander black
+  nm0714557 | Enoch J. Rector | NULL | 0 | enoch j. rector
+  nm0063413 | Ricardo de Baños | NULL | 0 | ricardo de baños
+
+====================================================================================================
+TABLE: directors_fts
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE VIRTUAL TABLE directors_fts USING fts5(
+            director_id UNINDEXED,
+            name,
+            tokenize='porter'
+        )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    director_id                                    0                             0
+1    name                                           0                             0
+
+TOTAL ROWS: 3,343,932
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  director_id | name
+  --------------------------------------------------------------------------------------------------
+  nm0085156 | Alexander Black
+  nm0714557 | Enoch J. Rector
+  nm0063413 | Ricardo de Baños
+
+====================================================================================================
+TABLE: directors_fts_config
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'directors_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    k                                              1                             1
+1    v                                              0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  sqlite_autoindex_directors_fts_config_1 (UNIQUE)
+    Columns: k
+
+TOTAL ROWS: 1
+
+SAMPLE DATA (First 1 rows):
+----------------------------------------------------------------------------------------------------
+  k | v
+  --------------------------------------------------------------------------------------------------
+  version | 4
+
+====================================================================================================
+TABLE: directors_fts_content
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'directors_fts_content'(id INTEGER PRIMARY KEY, c0, c1)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    id                             INTEGER         0                             1
+1    c0                                             0                             0
+2    c1                                             0                             0
+
+TOTAL ROWS: 3,343,932
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  id | c0 | c1
+  --------------------------------------------------------------------------------------------------
+  1 | nm0085156 | Alexander Black
+  2 | nm0714557 | Enoch J. Rector
+  3 | nm0063413 | Ricardo de Baños
+
+====================================================================================================
+TABLE: directors_fts_data
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'directors_fts_data'(id INTEGER PRIMARY KEY, block BLOB)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    id                             INTEGER         0                             1
+1    block                          BLOB            0                             0
+
+TOTAL ROWS: 22,199
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  id | block
+  --------------------------------------------------------------------------------------------------
+  1 | b'\x81\xcc\x8c<\x00\x83\xb2\x91E'
+  10 | b'\x00\x00\x00\x00\x05\n\x82\xc4+\x00\x03\x04\x...
+  137438953473 | b'\x00\x00\x0e\xf1\x0200\xb6\xb8\x12\x06\x01\x0...
+
+====================================================================================================
+TABLE: directors_fts_docsize
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'directors_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    id                             INTEGER         0                             1
+1    sz                             BLOB            0                             0
+
+TOTAL ROWS: 3,343,932
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  id | sz
+  --------------------------------------------------------------------------------------------------
+  1 | b'\x00\x02'
+  2 | b'\x00\x03'
+  3 | b'\x00\x03'
+
+====================================================================================================
+TABLE: directors_fts_idx
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE 'directors_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    segid                                          1                             1
+1    term                                           1                             2
+2    pgno                                           0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  sqlite_autoindex_directors_fts_idx_1 (UNIQUE)
+    Columns: segid, term
+
+TOTAL ROWS: 18,426
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  segid | term | pgno
+  --------------------------------------------------------------------------------------------------
+  1 | b'' | 2
+  1 | b'040' | 5
+  1 | b'0a1' | 22
+
+====================================================================================================
+TABLE: filming_locations
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE filming_locations (
+                    location_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    content_id TEXT NOT NULL,
+                    location_name TEXT NOT NULL,
+                    location_type TEXT CHECK (location_type IN ('studio', 'on-location', 'backlot', 'soundstage')),
+                    address TEXT,
+                    city TEXT,
+                    region_state TEXT,
+                    country TEXT,
+                    coordinates TEXT,
+                    scenes_description TEXT,
+                    is_primary_location BOOLEAN DEFAULT 0,
+                    filming_start_date DATE,
+                    filming_end_date DATE,
+                    wikidata_location_id TEXT,
+                    last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (content_id) REFERENCES content(content_id) ON DELETE CASCADE
+                )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    location_id                    INTEGER         0                             1
+1    content_id                     TEXT            1                             0
+2    location_name                  TEXT            1                             0
+3    location_type                  TEXT            0                             0
+4    address                        TEXT            0                             0
+5    city                           TEXT            0                             0
+6    region_state                   TEXT            0                             0
+7    country                        TEXT            0                             0
+8    coordinates                    TEXT            0                             0
+9    scenes_description             TEXT            0                             0
+10   is_primary_location            BOOLEAN         0        0                    0
+11   filming_start_date             DATE            0                             0
+12   filming_end_date               DATE            0                             0
+13   wikidata_location_id           TEXT            0                             0
+14   last_updated                   TIMESTAMP       0        CURRENT_TIMESTAMP    0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_locations_wikidata (NON-UNIQUE)
+    Columns: wikidata_location_id
+  idx_locations_primary (NON-UNIQUE)
+    Columns: is_primary_location
+  idx_locations_type (NON-UNIQUE)
+    Columns: location_type
+  idx_locations_country (NON-UNIQUE)
+    Columns: country
+  idx_locations_city (NON-UNIQUE)
+    Columns: city
+  idx_locations_location_name (NON-UNIQUE)
+    Columns: location_name
+  idx_locations_content_id (NON-UNIQUE)
+    Columns: content_id
+
+FOREIGN KEYS:
+----------------------------------------------------------------------------------------------------
+  content_id -> content(content_id)
+    ON UPDATE: NO ACTION, ON DELETE: CASCADE
+
+TOTAL ROWS: 0
+
+====================================================================================================
+TABLE: genres
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE genres (
+                genre_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL UNIQUE
+            )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    genre_id                       INTEGER         0                             1
+1    name                           TEXT            1                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_genres_name (NON-UNIQUE)
+    Columns: name
+  sqlite_autoindex_genres_1 (UNIQUE)
+    Columns: name
+
+TOTAL ROWS: 27
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  genre_id | name
+  --------------------------------------------------------------------------------------------------
+  1 | Romance
+  2 | Documentary
+  3 | News
+
+====================================================================================================
+TABLE: import_metadata
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE import_metadata (
+            import_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            import_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            file_name TEXT NOT NULL,
+            file_date TEXT,
+            file_size_mb REAL,
+            records_processed INTEGER,
+            records_imported INTEGER,
+            duration_seconds REAL,
+            phase TEXT,
+            UNIQUE(file_name, import_date)
+        )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    import_id                      INTEGER         0                             1
+1    import_date                    TIMESTAMP       0        CURRENT_TIMESTAMP    0
+2    file_name                      TEXT            1                             0
+3    file_date                      TEXT            0                             0
+4    file_size_mb                   REAL            0                             0
+5    records_processed              INTEGER         0                             0
+6    records_imported               INTEGER         0                             0
+7    duration_seconds               REAL            0                             0
+8    phase                          TEXT            0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  sqlite_autoindex_import_metadata_1 (UNIQUE)
+    Columns: file_name, import_date
+
+TOTAL ROWS: 3
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  import_id | import_date | file_name | file_date | file_size_mb | records_processed | records_imported | duration_seconds | phase
+  --------------------------------------------------------------------------------------------------
+  1 | 2025-10-23 07:47:10 | title.basics.tsv.gz | 2025-10-23 | 202.6193151473999 | 717830 | 717830 | 621.7402749061584 | phase1
+  2 | 2025-10-23 09:44:45 | name.basics.tsv.gz | 2025-10-23 | 278.5460510253906 | 3343174 | 3343174 | 6809.452246427536 | phase1
+  3 | 2025-10-23 10:43:18 | title.principals.tsv.gz | 2025-10-23 | 702.2889976501465 | 13165563 | 8588058 | 3507.72953248024 | phase1
+
+====================================================================================================
+TABLE: location_types
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE location_types (
+                    type_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    type_name TEXT NOT NULL UNIQUE,
+                    description TEXT
+                )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    type_id                        INTEGER         0                             1
+1    type_name                      TEXT            1                             0
+2    description                    TEXT            0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  sqlite_autoindex_location_types_1 (UNIQUE)
+    Columns: type_name
+
+TOTAL ROWS: 4
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  type_id | type_name | description
+  --------------------------------------------------------------------------------------------------
+  1 | studio | Professional film/TV studio facility
+  2 | on-location | Real-world location used for filming
+  3 | backlot | Outdoor studio sets and constructed environments
+
+====================================================================================================
+TABLE: maintenance_notes
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE "maintenance_notes" (
+                note_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                note_text TEXT NOT NULL,
+                date_created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                date_modified TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                priority INTEGER DEFAULT 5 CHECK(priority >= 0 AND priority <= 9)
+            , title TEXT DEFAULT 'Title needed')
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    note_id                        INTEGER         0                             1
+1    note_text                      TEXT            1                             0
+2    date_created                   TIMESTAMP       0        CURRENT_TIMESTAMP    0
+3    date_modified                  TIMESTAMP       0        CURRENT_TIMESTAMP    0
+4    priority                       INTEGER         0        5                    0
+5    title                          TEXT            0        'Title needed'       0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_maint_priority (NON-UNIQUE)
+    Columns: priority
+
+TOTAL ROWS: 18
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  note_id | note_text | date_created | date_modified | priority | title
+  --------------------------------------------------------------------------------------------------
+  13 | CROSSED OFF ()Watched) .If a season is marked a... | 2025-10-10 19:30:45 | 2025-10-12 10:23:14 | 0 | Watched Title Markoff
+  18 | DATABASE AND GUI SPEEDS/database is  FTS5 Fast ... | 2025-10-11 09:40:31 | 2025-10-16 14:49:37 | 0 | GUI FTS5 speed confirmation
+  20 | DATABASE UPDATES/Incremental updates had been c... | 2025-10-12 06:20:45 | 2025-10-12 19:19:06 | 3 | Databse Incremental Updates ALL phases
+
+====================================================================================================
+TABLE: people_biography
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE people_biography (
+                    bio_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    person_id TEXT NOT NULL,
+                    person_type TEXT NOT NULL CHECK (person_type IN ('actor', 'director')),
+                    birth_date DATE,
+                    birth_place TEXT,
+                    death_date DATE,
+                    death_place TEXT,
+                    nationality TEXT,
+                    education TEXT,
+                    biography_text TEXT,
+                    height INTEGER,
+                    spouse TEXT,
+                    children INTEGER,
+                    official_website TEXT,
+                    social_media_links TEXT,
+                    wikidata_source_id TEXT,
+                    last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(person_id, person_type)
+                )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    bio_id                         INTEGER         0                             1
+1    person_id                      TEXT            1                             0
+2    person_type                    TEXT            1                             0
+3    birth_date                     DATE            0                             0
+4    birth_place                    TEXT            0                             0
+5    death_date                     DATE            0                             0
+6    death_place                    TEXT            0                             0
+7    nationality                    TEXT            0                             0
+8    education                      TEXT            0                             0
+9    biography_text                 TEXT            0                             0
+10   height                         INTEGER         0                             0
+11   spouse                         TEXT            0                             0
+12   children                       INTEGER         0                             0
+13   official_website               TEXT            0                             0
+14   social_media_links             TEXT            0                             0
+15   wikidata_source_id             TEXT            0                             0
+16   last_updated                   TIMESTAMP       0        CURRENT_TIMESTAMP    0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_biography_person_type_id (NON-UNIQUE)
+    Columns: person_type, person_id
+  idx_biography_wikidata_source (NON-UNIQUE)
+    Columns: wikidata_source_id
+  idx_biography_nationality (NON-UNIQUE)
+    Columns: nationality
+  idx_biography_birth_date (NON-UNIQUE)
+    Columns: birth_date
+  idx_biography_person_type (NON-UNIQUE)
+    Columns: person_type
+  idx_biography_person_id (NON-UNIQUE)
+    Columns: person_id
+  sqlite_autoindex_people_biography_1 (UNIQUE)
+    Columns: person_id, person_type
+
+TOTAL ROWS: 2,794
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  bio_id | person_id | person_type | birth_date | birth_place | death_date | death_place | nationality | education | biography_text | height | spouse | children | official_website | social_media_links | wikidata_source_id | last_updated
+  --------------------------------------------------------------------------------------------------
+  1 | nm0000168 | actor | 1948-12-21 | Washington, D.C., USA | NULL | NULL | USA | NULL | Samuel Leroy Jackson (born December 21, 1948) i... | NULL | NULL | NULL | NULL | NULL | NULL | 2025-10-01 20:03:38
+  2 | nm0000115 | actor | 1964-01-07 | Long Beach, California, USA | NULL | NULL | USA | NULL | Nicolas Cage (born Nicolas Kim Coppola; January... | NULL | NULL | NULL | NULL | NULL | NULL | 2025-10-01 20:03:40
+  3 | nm0000134 | actor | 1943-08-17 | Greenwich Village, New York City, New York, USA | NULL | NULL | USA | NULL | Robert Anthony De Niro (born August 17, 1943) i... | NULL | NULL | NULL | NULL | NULL | NULL | 2025-10-01 20:03:42
+
+====================================================================================================
+TABLE: phase_metadata
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE phase_metadata (
+            phase_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            phase_name TEXT NOT NULL,
+            run_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            duration_seconds REAL,
+            items_attempted INTEGER,
+            items_succeeded INTEGER,
+            items_failed INTEGER,
+            stopped_early INTEGER DEFAULT 0,
+            notes TEXT
+        )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    phase_id                       INTEGER         0                             1
+1    phase_name                     TEXT            1                             0
+2    run_date                       TIMESTAMP       0        CURRENT_TIMESTAMP    0
+3    duration_seconds               REAL            0                             0
+4    items_attempted                INTEGER         0                             0
+5    items_succeeded                INTEGER         0                             0
+6    items_failed                   INTEGER         0                             0
+7    stopped_early                  INTEGER         0        0                    0
+8    notes                          TEXT            0                             0
+
+TOTAL ROWS: 1
+
+SAMPLE DATA (First 1 rows):
+----------------------------------------------------------------------------------------------------
+  phase_id | phase_name | run_date | duration_seconds | items_attempted | items_succeeded | items_failed | stopped_early | notes
+  --------------------------------------------------------------------------------------------------
+  1 | phase2a_tmdb_high_priority | 2025-10-20 20:19:21 | 2375.6434116363525 | 1413 | 704 | 0 | 0 | NULL
+
+====================================================================================================
+TABLE: plex_config
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE plex_config (
+                        folder_label TEXT PRIMARY KEY,
+                        folder_path TEXT NOT NULL,
+                        last_scanned TEXT,
+                        file_count INTEGER DEFAULT 0
+                    )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    folder_label                   TEXT            0                             1
+1    folder_path                    TEXT            1                             0
+2    last_scanned                   TEXT            0                             0
+3    file_count                     INTEGER         0        0                    0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  sqlite_autoindex_plex_config_1 (UNIQUE)
+    Columns: folder_label
+
+TOTAL ROWS: 1
+
+SAMPLE DATA (First 1 rows):
+----------------------------------------------------------------------------------------------------
+  folder_label | folder_path | last_scanned | file_count
+  --------------------------------------------------------------------------------------------------
+  media | M:/ | 2025-10-31 05:57:34 | 631
+
+====================================================================================================
+TABLE: plex_ignore_cache
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE plex_ignore_cache (
+                        number INTEGER PRIMARY KEY,
+                        title TEXT NOT NULL,
+                        year INTEGER,
+                        session_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                    )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    number                         INTEGER         0                             1
+1    title                          TEXT            1                             0
+2    year                           INTEGER         0                             0
+3    session_time                   TIMESTAMP       0        CURRENT_TIMESTAMP    0
+
+TOTAL ROWS: 11
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  number | title | year | session_time
+  --------------------------------------------------------------------------------------------------
+  1 | Air India Crash Declassified | 2025 | 2025-10-25 05:29:33
+  2 | Annie Lennox - A Whiter Shade of Pale (Remastered) | NULL | 2025-10-25 05:29:33
+  3 | Annie Lennox - Why (Official Music Video) | NULL | 2025-10-25 05:29:33
+
+====================================================================================================
+TABLE: plex_ignored
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE plex_ignored (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        title TEXT NOT NULL,
+                        year INTEGER,
+                        date_added TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        UNIQUE(title, year)
+                    )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    id                             INTEGER         0                             1
+1    title                          TEXT            1                             0
+2    year                           INTEGER         0                             0
+3    date_added                     TIMESTAMP       0        CURRENT_TIMESTAMP    0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  sqlite_autoindex_plex_ignored_1 (UNIQUE)
+    Columns: title, year
+
+TOTAL ROWS: 11
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  id | title | year | date_added
+  --------------------------------------------------------------------------------------------------
+  1 | YESHUA - PROHETIC WORSHIP* | NULL | 2025-10-24 17:28:40
+  2 | YESHUA - PROPHETIC WORSHIP INSTRUMENTAL - MEDIT... | NULL | 2025-10-24 18:07:55
+  3 | Titanic in Colour | NULL | 2025-10-24 18:18:06
+
+====================================================================================================
+TABLE: plex_scan_cache
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE plex_scan_cache (
+                        number INTEGER PRIMARY KEY,
+                        title TEXT NOT NULL,
+                        year INTEGER,
+                        type TEXT,
+                        session_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                    )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    number                         INTEGER         0                             1
+1    title                          TEXT            1                             0
+2    year                           INTEGER         0                             0
+3    type                           TEXT            0                             0
+4    session_time                   TIMESTAMP       0        CURRENT_TIMESTAMP    0
+
+TOTAL ROWS: 23
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  number | title | year | type | session_time
+  --------------------------------------------------------------------------------------------------
+  1 | Mayor of Kingstown | NULL | series | 2025-10-31 05:57:48
+  2 | Task | NULL | series | 2025-10-31 05:57:48
+  3 | The Expanse | NULL | series | 2025-10-31 05:57:48
+
+====================================================================================================
+TABLE: sqlite_sequence
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE sqlite_sequence(name,seq)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    name                                           0                             0
+1    seq                                            0                             0
+
+TOTAL ROWS: 14
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  name | seq
+  --------------------------------------------------------------------------------------------------
+  genres | 27
+  people_biography | 2794
+  user_notes | 16
+
+====================================================================================================
+TABLE: sqlite_stat1
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE sqlite_stat1(tbl,idx,stat)
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    tbl                                            0                             0
+1    idx                                            0                             0
+2    stat                                           0                             0
+
+TOTAL ROWS: 104
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  tbl | idx | stat
+  --------------------------------------------------------------------------------------------------
+  plex_ignored | sqlite_autoindex_plex_ignored_1 | 11 1 1
+  plex_config | sqlite_autoindex_plex_config_1 | 1 1
+  phase_metadata | NULL | 1
+
+====================================================================================================
+TABLE: user_dislikes
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE user_dislikes (
+                    dislike_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    content_id TEXT NOT NULL UNIQUE,
+                    date_added TEXT DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (content_id) REFERENCES content(content_id) ON DELETE CASCADE
+                )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    dislike_id                     INTEGER         0                             1
+1    content_id                     TEXT            1                             0
+2    date_added                     TEXT            0        CURRENT_TIMESTAMP    0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_dislikes_content (NON-UNIQUE)
+    Columns: content_id
+  sqlite_autoindex_user_dislikes_1 (UNIQUE)
+    Columns: content_id
+
+FOREIGN KEYS:
+----------------------------------------------------------------------------------------------------
+  content_id -> content(content_id)
+    ON UPDATE: NO ACTION, ON DELETE: CASCADE
+
+TOTAL ROWS: 2
+
+SAMPLE DATA (First 2 rows):
+----------------------------------------------------------------------------------------------------
+  dislike_id | content_id | date_added
+  --------------------------------------------------------------------------------------------------
+  1 | tt15239678 | 2025-10-16 16:08:49
+  3 | tt1160419 | 2025-10-16 19:42:46
+
+====================================================================================================
+TABLE: user_investigate
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE user_investigate (
+                        investigate_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        content_id TEXT NOT NULL UNIQUE,
+                        date_added TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        FOREIGN KEY (content_id) REFERENCES content(content_id)
+                    )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    investigate_id                 INTEGER         0                             1
+1    content_id                     TEXT            1                             0
+2    date_added                     TIMESTAMP       0        CURRENT_TIMESTAMP    0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_investigate_content (NON-UNIQUE)
+    Columns: content_id
+  sqlite_autoindex_user_investigate_1 (UNIQUE)
+    Columns: content_id
+
+FOREIGN KEYS:
+----------------------------------------------------------------------------------------------------
+  content_id -> content(content_id)
+    ON UPDATE: NO ACTION, ON DELETE: NO ACTION
+
+TOTAL ROWS: 3
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  investigate_id | content_id | date_added
+  --------------------------------------------------------------------------------------------------
+  1 | tt4154756 | 2025-10-16 22:35:47
+  3 | tt0306414 | 2025-10-16 22:47:02
+  5 | tt30144839 | 2025-10-18 11:31:39
+
+====================================================================================================
+TABLE: user_notes
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE user_notes (
+                note_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                content_id TEXT,
+                note_text TEXT,
+                date_added TEXT DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (content_id) REFERENCES content(content_id)
+            )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    note_id                        INTEGER         0                             1
+1    content_id                     TEXT            0                             0
+2    note_text                      TEXT            0                             0
+3    date_added                     TEXT            0        CURRENT_TIMESTAMP    0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_user_notes_content (NON-UNIQUE)
+    Columns: content_id
+
+FOREIGN KEYS:
+----------------------------------------------------------------------------------------------------
+  content_id -> content(content_id)
+    ON UPDATE: NO ACTION, ON DELETE: NO ACTION
+
+TOTAL ROWS: 11
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  note_id | content_id | note_text | date_added
+  --------------------------------------------------------------------------------------------------
+  1 | tt1489428 | Second time watched @The Hudson | 2025-10-02 20:13:21
+  6 | tt4154756 | Marvel production | 2025-10-05 12:35:34
+  8 | tt28703559 | this actor played in joe Pickett | 2025-10-09 14:23:40
+
+====================================================================================================
+TABLE: user_plex
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE user_plex (
+                        plex_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        content_id TEXT NOT NULL UNIQUE,
+                        date_added TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        FOREIGN KEY (content_id) REFERENCES content(content_id)
+                    )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    plex_id                        INTEGER         0                             1
+1    content_id                     TEXT            1                             0
+2    date_added                     TIMESTAMP       0        CURRENT_TIMESTAMP    0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_plex_content (NON-UNIQUE)
+    Columns: content_id
+  sqlite_autoindex_user_plex_1 (UNIQUE)
+    Columns: content_id
+
+FOREIGN KEYS:
+----------------------------------------------------------------------------------------------------
+  content_id -> content(content_id)
+    ON UPDATE: NO ACTION, ON DELETE: NO ACTION
+
+TOTAL ROWS: 42
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  plex_id | content_id | date_added
+  --------------------------------------------------------------------------------------------------
+  4 | tt7181546 | 2025-10-16 20:22:02
+  5 | tt3397884 | 2025-10-16 20:26:27
+  8 | tt13062500 | 2025-10-17 20:33:34
+
+====================================================================================================
+TABLE: user_tags
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE user_tags (
+                tag_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                content_id TEXT,
+                tag_name TEXT,
+                date_added TEXT DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (content_id) REFERENCES content(content_id)
+            )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    tag_id                         INTEGER         0                             1
+1    content_id                     TEXT            0                             0
+2    tag_name                       TEXT            0                             0
+3    date_added                     TEXT            0        CURRENT_TIMESTAMP    0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_user_tags_content (NON-UNIQUE)
+    Columns: content_id
+
+FOREIGN KEYS:
+----------------------------------------------------------------------------------------------------
+  content_id -> content(content_id)
+    ON UPDATE: NO ACTION, ON DELETE: NO ACTION
+
+TOTAL ROWS: 0
+
+====================================================================================================
+TABLE: user_watched_movies
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE user_watched_movies (
+                        watch_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        content_id TEXT NOT NULL,
+                        date_watched TEXT NOT NULL,
+                        personal_rating INTEGER CHECK (personal_rating >= 1 AND personal_rating <= 10),
+                        rewatch_notes TEXT,
+                        FOREIGN KEY (content_id) REFERENCES content(content_id) ON DELETE CASCADE
+                    )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    watch_id                       INTEGER         0                             1
+1    content_id                     TEXT            1                             0
+2    date_watched                   TEXT            1                             0
+3    personal_rating                INTEGER         0                             0
+4    rewatch_notes                  TEXT            0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_watched_movies_date (NON-UNIQUE)
+    Columns: date_watched
+  idx_watched_movies_content (NON-UNIQUE)
+    Columns: content_id
+
+FOREIGN KEYS:
+----------------------------------------------------------------------------------------------------
+  content_id -> content(content_id)
+    ON UPDATE: NO ACTION, ON DELETE: CASCADE
+
+TOTAL ROWS: 3
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  watch_id | content_id | date_watched | personal_rating | rewatch_notes
+  --------------------------------------------------------------------------------------------------
+  1 | tt7068946 | 2025-02-10 | NULL | NULL
+  3 | tt1946421 | 2025-10-16 | NULL | NULL
+  4 | tt2140479 | 2025-10-21 | NULL | NULL
+
+====================================================================================================
+TABLE: user_watched_series
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE user_watched_series (
+                        watch_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        content_id TEXT NOT NULL,
+                        season_number INTEGER NOT NULL,
+                        date_started TEXT,
+                        date_completed TEXT,
+                        episodes_watched INTEGER,
+                        total_episodes INTEGER,
+                        status TEXT CHECK (status IN ('watching', 'completed', 'dropped', 'paused', 'planned')),
+                        personal_rating INTEGER CHECK (personal_rating >= 1 AND personal_rating <= 10),
+                        season_notes TEXT,
+                        FOREIGN KEY (content_id) REFERENCES content(content_id) ON DELETE CASCADE,
+                        UNIQUE(content_id, season_number)
+                    )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    watch_id                       INTEGER         0                             1
+1    content_id                     TEXT            1                             0
+2    season_number                  INTEGER         1                             0
+3    date_started                   TEXT            0                             0
+4    date_completed                 TEXT            0                             0
+5    episodes_watched               INTEGER         0                             0
+6    total_episodes                 INTEGER         0                             0
+7    status                         TEXT            0                             0
+8    personal_rating                INTEGER         0                             0
+9    season_notes                   TEXT            0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_watched_series_status (NON-UNIQUE)
+    Columns: status
+  idx_watched_series_season (NON-UNIQUE)
+    Columns: content_id, season_number
+  idx_watched_series_content (NON-UNIQUE)
+    Columns: content_id
+  sqlite_autoindex_user_watched_series_1 (UNIQUE)
+    Columns: content_id, season_number
+
+FOREIGN KEYS:
+----------------------------------------------------------------------------------------------------
+  content_id -> content(content_id)
+    ON UPDATE: NO ACTION, ON DELETE: CASCADE
+
+TOTAL ROWS: 65
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  watch_id | content_id | season_number | date_started | date_completed | episodes_watched | total_episodes | status | personal_rating | season_notes
+  --------------------------------------------------------------------------------------------------
+  13 | tt8806524 | 1 | NULL | NULL | NULL | NULL | completed | NULL | NULL
+  14 | tt8806524 | 2 | NULL | NULL | NULL | NULL | completed | NULL | NULL
+  15 | tt8806524 | 3 | NULL | NULL | NULL | NULL | completed | NULL | NULL
+
+====================================================================================================
+TABLE: user_wishlist
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE "user_wishlist" (
+            wishlist_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            content_id TEXT NOT NULL,
+            date_added TEXT DEFAULT CURRENT_TIMESTAMP,
+            priority INTEGER DEFAULT 5,
+            wishlist_notes TEXT, sub_priority INTEGER,
+            FOREIGN KEY (content_id) REFERENCES content(content_id) ON DELETE CASCADE,
+            UNIQUE(content_id)
+        )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    wishlist_id                    INTEGER         0                             1
+1    content_id                     TEXT            1                             0
+2    date_added                     TEXT            0        CURRENT_TIMESTAMP    0
+3    priority                       INTEGER         0        5                    0
+4    wishlist_notes                 TEXT            0                             0
+5    sub_priority                   INTEGER         0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_wishlist_priority_sub (NON-UNIQUE)
+    Columns: priority, sub_priority
+  idx_wishlist_priority (NON-UNIQUE)
+    Columns: priority
+  idx_wishlist_content (NON-UNIQUE)
+    Columns: content_id
+  sqlite_autoindex_user_wishlist_1 (UNIQUE)
+    Columns: content_id
+
+FOREIGN KEYS:
+----------------------------------------------------------------------------------------------------
+  content_id -> content(content_id)
+    ON UPDATE: NO ACTION, ON DELETE: CASCADE
+
+TOTAL ROWS: 40
+
+SAMPLE DATA (First 3 rows):
+----------------------------------------------------------------------------------------------------
+  wishlist_id | content_id | date_added | priority | wishlist_notes | sub_priority
+  --------------------------------------------------------------------------------------------------
+  4 | tt0106179 | 2025-10-03 20:13:37 | 5 | NULL | NULL
+  9 | tt1790864 | 2025-10-04 14:16:51 | 10 | NULL | NULL
+  10 | tt0330793 | 2025-10-04 14:19:42 | 5 | NULL | NULL
+
+====================================================================================================
+TABLE: watch_history
+====================================================================================================
+
+CREATE STATEMENT:
+----------------------------------------------------------------------------------------------------
+CREATE TABLE watch_history (
+                watch_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                content_id TEXT,
+                date_watched TEXT,
+                personal_rating INTEGER,
+                personal_notes TEXT,
+                FOREIGN KEY (content_id) REFERENCES content(content_id)
+            )
+
+COLUMNS:
+----------------------------------------------------------------------------------------------------
+#    Name                           Type            NotNull  Default              PK
+----------------------------------------------------------------------------------------------------
+0    watch_id                       INTEGER         0                             1
+1    content_id                     TEXT            0                             0
+2    date_watched                   TEXT            0                             0
+3    personal_rating                INTEGER         0                             0
+4    personal_notes                 TEXT            0                             0
+
+INDEXES:
+----------------------------------------------------------------------------------------------------
+  idx_watch_history_content (NON-UNIQUE)
+    Columns: content_id
+
+FOREIGN KEYS:
+----------------------------------------------------------------------------------------------------
+  content_id -> content(content_id)
+    ON UPDATE: NO ACTION, ON DELETE: NO ACTION
+
+TOTAL ROWS: 0
+
+====================================================================================================
+TRIGGERS
+====================================================================================================
+
+
+On table: actors
+  Trigger: actors_ad
+----------------------------------------------------------------------------------------------------
+CREATE TRIGGER actors_ad AFTER DELETE ON actors BEGIN
+            DELETE FROM actors_fts WHERE actor_id = old.actor_id;
+        END
+
+  Trigger: actors_ai
+----------------------------------------------------------------------------------------------------
+CREATE TRIGGER actors_ai AFTER INSERT ON actors BEGIN
+            INSERT INTO actors_fts(actor_id, name) VALUES (new.actor_id, new.name);
+        END
+
+  Trigger: actors_au
+----------------------------------------------------------------------------------------------------
+CREATE TRIGGER actors_au AFTER UPDATE ON actors BEGIN
+            UPDATE actors_fts SET name = new.name WHERE actor_id = old.actor_id;
+        END
+
+
+On table: content
+  Trigger: content_ad
+----------------------------------------------------------------------------------------------------
+CREATE TRIGGER content_ad AFTER DELETE ON content BEGIN
+            DELETE FROM content_fts WHERE content_id = old.content_id;
+        END
+
+  Trigger: content_ai
+----------------------------------------------------------------------------------------------------
+CREATE TRIGGER content_ai AFTER INSERT ON content BEGIN
+            INSERT INTO content_fts(content_id, title, synopsis) VALUES (new.content_id, new.title, new.synopsis);
+        END
+
+  Trigger: content_au
+----------------------------------------------------------------------------------------------------
+CREATE TRIGGER content_au AFTER UPDATE ON content BEGIN
+            UPDATE content_fts SET title = new.title, synopsis = new.synopsis WHERE content_id = old.content_id;
+        END
+
+
+On table: directors
+  Trigger: directors_ad
+----------------------------------------------------------------------------------------------------
+CREATE TRIGGER directors_ad AFTER DELETE ON directors BEGIN
+            DELETE FROM directors_fts WHERE director_id = old.director_id;
+        END
+
+  Trigger: directors_ai
+----------------------------------------------------------------------------------------------------
+CREATE TRIGGER directors_ai AFTER INSERT ON directors BEGIN
+            INSERT INTO directors_fts(director_id, name) VALUES (new.director_id, new.name);
+        END
+
+  Trigger: directors_au
+----------------------------------------------------------------------------------------------------
+CREATE TRIGGER directors_au AFTER UPDATE ON directors BEGIN
+            UPDATE directors_fts SET name = new.name WHERE director_id = old.director_id;
+        END
+
+
+On table: people_biography
+  Trigger: biography_ad
+----------------------------------------------------------------------------------------------------
+CREATE TRIGGER biography_ad AFTER DELETE ON people_biography BEGIN
+            DELETE FROM biography_fts WHERE person_id = old.person_id AND person_type = old.person_type;
+        END
+
+  Trigger: biography_ai
+----------------------------------------------------------------------------------------------------
+CREATE TRIGGER biography_ai AFTER INSERT ON people_biography BEGIN
+            INSERT INTO biography_fts(person_id, person_type, biography_text) 
+            VALUES (new.person_id, new.person_type, new.biography_text);
+        END
+
+  Trigger: biography_au
+----------------------------------------------------------------------------------------------------
+CREATE TRIGGER biography_au AFTER UPDATE ON people_biography BEGIN
+            UPDATE biography_fts SET biography_text = new.biography_text 
+            WHERE person_id = old.person_id AND person_type = old.person_type;
+        END
+
+====================================================================================================
+ALL INDEXES SUMMARY
+====================================================================================================
+
+actors:
+  idx_actors_bio_enriched
+    CREATE INDEX idx_actors_bio_enriched ON actors(bio_enriched)
+  idx_actors_name
+    CREATE INDEX idx_actors_name ON actors(name)
+  idx_actors_name_lower
+    CREATE INDEX idx_actors_name_lower ON actors(name_lower)
+  idx_actors_wikidata_id
+    CREATE INDEX idx_actors_wikidata_id ON actors(wikidata_id)
+
+awards:
+  idx_awards_award_date
+    CREATE INDEX idx_awards_award_date ON awards(award_date)
+  idx_awards_award_name
+    CREATE INDEX idx_awards_award_name ON awards(award_name)
+  idx_awards_award_year
+    CREATE INDEX idx_awards_award_year ON awards(award_year)
+  idx_awards_category
+    CREATE INDEX idx_awards_category ON awards(category)
+  idx_awards_content_id
+    CREATE INDEX idx_awards_content_id ON awards(content_id)
+  idx_awards_content_year
+    CREATE INDEX idx_awards_content_year ON awards(content_id, award_year)
+  idx_awards_person_id
+    CREATE INDEX idx_awards_person_id ON awards(person_id)
+  idx_awards_person_year
+    CREATE INDEX idx_awards_person_year ON awards(person_id, award_year)
+  idx_awards_won
+    CREATE INDEX idx_awards_won ON awards(won)
+
+content:
+  idx_content_country
+    CREATE INDEX idx_content_country ON content(country)
+  idx_content_end_year
+    CREATE INDEX idx_content_end_year ON content(end_year)
+  idx_content_language
+    CREATE INDEX idx_content_language ON content(language)
+  idx_content_language_type
+    CREATE INDEX idx_content_language_type ON content(language, type)
+  idx_content_num_seasons
+    CREATE INDEX idx_content_num_seasons ON content(num_seasons)
+  idx_content_omdb_enriched
+    CREATE INDEX idx_content_omdb_enriched ON content(omdb_enriched)
+  idx_content_rating
+    CREATE INDEX idx_content_rating ON content(rating)
+  idx_content_rating_votes_filtered
+    CREATE INDEX idx_content_rating_votes_filtered
+            ON content(rating DESC, votes DESC)
+            WHERE rating IS NOT NULL AND votes IS NOT NULL
+        
+  idx_content_synopsis
+    CREATE INDEX idx_content_synopsis ON content(synopsis)
+  idx_content_synopsis_source
+    CREATE INDEX idx_content_synopsis_source ON content(synopsis_source)
+  idx_content_title
+    CREATE INDEX idx_content_title ON content(title)
+  idx_content_tmdb_enriched
+    CREATE INDEX idx_content_tmdb_enriched ON content(tmdb_enriched)
+  idx_content_tmdb_id
+    CREATE INDEX idx_content_tmdb_id ON content(tmdb_id)
+  idx_content_tvmaze_enriched
+    CREATE INDEX idx_content_tvmaze_enriched ON content(tvmaze_enriched)
+  idx_content_type
+    CREATE INDEX idx_content_type ON content(type)
+  idx_content_type_rating
+    CREATE INDEX idx_content_type_rating ON content(type, rating)
+  idx_content_type_year
+    CREATE INDEX idx_content_type_year ON content(type, year)
+  idx_content_type_year_rating
+    CREATE INDEX idx_content_type_year_rating
+            ON content(type, year DESC, rating DESC)
+            WHERE year IS NOT NULL
+        
+  idx_content_votes
+    CREATE INDEX idx_content_votes ON content(votes)
+  idx_content_wikidata_enriched
+    CREATE INDEX idx_content_wikidata_enriched ON content(wikidata_enriched)
+  idx_content_wikidata_id
+    CREATE INDEX idx_content_wikidata_id ON content(wikidata_id)
+  idx_content_wikipedia_enriched
+    CREATE INDEX idx_content_wikipedia_enriched ON content(wikipedia_enriched)
+  idx_content_year
+    CREATE INDEX idx_content_year ON content(year)
+  idx_content_year_rating
+    CREATE INDEX idx_content_year_rating ON content(year, rating)
+
+content_actors:
+  idx_content_actors_actor
+    CREATE INDEX idx_content_actors_actor ON content_actors(actor_id)
+  idx_content_actors_actor_billing
+    CREATE INDEX idx_content_actors_actor_billing
+            ON content_actors(actor_id, billing_order, content_id)
+        
+  idx_content_actors_billing
+    CREATE INDEX idx_content_actors_billing ON content_actors(content_id, billing_order)
+  idx_content_actors_lookup
+    CREATE INDEX idx_content_actors_lookup ON content_actors(actor_id, content_id)
+
+content_directors:
+  idx_content_directors_content
+    CREATE INDEX idx_content_directors_content ON content_directors(content_id)
+  idx_content_directors_director
+    CREATE INDEX idx_content_directors_director ON content_directors(director_id)
+  idx_content_directors_lookup
+    CREATE INDEX idx_content_directors_lookup ON content_directors(director_id, content_id)
+
+content_genres:
+  idx_content_genres_content
+    CREATE INDEX idx_content_genres_content ON content_genres(content_id)
+  idx_content_genres_genre
+    CREATE INDEX idx_content_genres_genre ON content_genres(genre_id)
+  idx_content_genres_lookup
+    CREATE INDEX idx_content_genres_lookup ON content_genres(genre_id, content_id)
+
+directors:
+  idx_directors_bio_enriched
+    CREATE INDEX idx_directors_bio_enriched ON directors(bio_enriched)
+  idx_directors_name
+    CREATE INDEX idx_directors_name ON directors(name)
+  idx_directors_name_lower
+    CREATE INDEX idx_directors_name_lower ON directors(name_lower)
+  idx_directors_wikidata_id
+    CREATE INDEX idx_directors_wikidata_id ON directors(wikidata_id)
+
+filming_locations:
+  idx_locations_city
+    CREATE INDEX idx_locations_city ON filming_locations(city)
+  idx_locations_content_id
+    CREATE INDEX idx_locations_content_id ON filming_locations(content_id)
+  idx_locations_country
+    CREATE INDEX idx_locations_country ON filming_locations(country)
+  idx_locations_location_name
+    CREATE INDEX idx_locations_location_name ON filming_locations(location_name)
+  idx_locations_primary
+    CREATE INDEX idx_locations_primary ON filming_locations(is_primary_location)
+  idx_locations_type
+    CREATE INDEX idx_locations_type ON filming_locations(location_type)
+  idx_locations_wikidata
+    CREATE INDEX idx_locations_wikidata ON filming_locations(wikidata_location_id)
+
+genres:
+  idx_genres_name
+    CREATE INDEX idx_genres_name ON genres(name)
+
+maintenance_notes:
+  idx_maint_priority
+    CREATE INDEX idx_maint_priority ON maintenance_notes(priority)
+
+people_biography:
+  idx_biography_birth_date
+    CREATE INDEX idx_biography_birth_date ON people_biography(birth_date)
+  idx_biography_nationality
+    CREATE INDEX idx_biography_nationality ON people_biography(nationality)
+  idx_biography_person_id
+    CREATE INDEX idx_biography_person_id ON people_biography(person_id)
+  idx_biography_person_type
+    CREATE INDEX idx_biography_person_type ON people_biography(person_type)
+  idx_biography_person_type_id
+    CREATE INDEX idx_biography_person_type_id ON people_biography(person_type, person_id)
+  idx_biography_wikidata_source
+    CREATE INDEX idx_biography_wikidata_source ON people_biography(wikidata_source_id)
+
+user_dislikes:
+  idx_dislikes_content
+    CREATE INDEX idx_dislikes_content ON user_dislikes(content_id)
+
+user_investigate:
+  idx_investigate_content
+    CREATE INDEX idx_investigate_content ON user_investigate(content_id)
+
+user_notes:
+  idx_user_notes_content
+    CREATE INDEX idx_user_notes_content ON user_notes(content_id)
+
+user_plex:
+  idx_plex_content
+    CREATE INDEX idx_plex_content ON user_plex(content_id)
+
+user_tags:
+  idx_user_tags_content
+    CREATE INDEX idx_user_tags_content ON user_tags(content_id)
+
+user_watched_movies:
+  idx_watched_movies_content
+    CREATE INDEX idx_watched_movies_content ON user_watched_movies(content_id)
+  idx_watched_movies_date
+    CREATE INDEX idx_watched_movies_date ON user_watched_movies(date_watched)
+
+user_watched_series:
+  idx_watched_series_content
+    CREATE INDEX idx_watched_series_content ON user_watched_series(content_id)
+  idx_watched_series_season
+    CREATE INDEX idx_watched_series_season ON user_watched_series(content_id, season_number)
+  idx_watched_series_status
+    CREATE INDEX idx_watched_series_status ON user_watched_series(status)
+
+user_wishlist:
+  idx_wishlist_content
+    CREATE INDEX idx_wishlist_content ON user_wishlist(content_id)
+  idx_wishlist_priority
+    CREATE INDEX idx_wishlist_priority ON user_wishlist(priority)
+  idx_wishlist_priority_sub
+    CREATE INDEX idx_wishlist_priority_sub 
+            ON user_wishlist(priority, sub_priority)
+        
+
+watch_history:
+  idx_watch_history_content
+    CREATE INDEX idx_watch_history_content ON watch_history(content_id)
+
+====================================================================================================
+TABLE RELATIONSHIPS
+====================================================================================================
+
+awards:
+  -> content.content_id via awards.content_id
+
+content_actors:
+  -> actors.actor_id via content_actors.actor_id
+  -> content.content_id via content_actors.content_id
+
+content_directors:
+  -> directors.director_id via content_directors.director_id
+  -> content.content_id via content_directors.content_id
+
+content_genres:
+  -> genres.genre_id via content_genres.genre_id
+  -> content.content_id via content_genres.content_id
+
+filming_locations:
+  -> content.content_id via filming_locations.content_id
+
+user_dislikes:
+  -> content.content_id via user_dislikes.content_id
+
+user_investigate:
+  -> content.content_id via user_investigate.content_id
+
+user_notes:
+  -> content.content_id via user_notes.content_id
+
+user_plex:
+  -> content.content_id via user_plex.content_id
+
+user_tags:
+  -> content.content_id via user_tags.content_id
+
+user_watched_movies:
+  -> content.content_id via user_watched_movies.content_id
+
+user_watched_series:
+  -> content.content_id via user_watched_series.content_id
+
+user_wishlist:
+  -> content.content_id via user_wishlist.content_id
+
+watch_history:
+  -> content.content_id via watch_history.content_id
+
+====================================================================================================
+DATABASE INFORMATION
+====================================================================================================
+SQLite Version: 3.49.1
+Page Size: 4,096 bytes
+Page Count: 1,463,006
+Database Size: 5714.87 MB
+Foreign Keys: DISABLED
+Encoding: UTF-8
+Statistics: AVAILABLE
